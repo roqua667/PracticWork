@@ -1,0 +1,104 @@
+using System;
+
+
+
+namespace FactoryMethodDocuments{
+    public interface Document{
+        void Open();
+    }
+
+
+    public class Report : Document{
+        public void Open(){
+            Console.WriteLine("Открыт Отчет.");
+        }
+    }
+
+    public class Resume : Document{
+        public void Open(){
+            Console.WriteLine("Открыто Резюме.");
+        }
+    }
+
+    public class Letter : Document{
+        public void Open(){
+            Console.WriteLine("Открыто Письмо.");
+        }
+    }
+    public class Invoice : Document{
+        public void Open(){
+            Console.WriteLine("Открыт Счет-фактура.");
+        }
+    }
+
+
+    public abstract class DocumentCreator{
+        public abstract Document CreateDocument();
+    }
+
+
+    public class ReportCreator : DocumentCreator{
+        public override Document CreateDocument(){
+            return new Report();
+        }
+    }
+
+    public class ResumeCreator : DocumentCreator{
+        public override Document CreateDocument(){
+            return new Resume();
+        }
+    }
+
+    public class LetterCreator : DocumentCreator{
+        public override Document CreateDocument(){
+            return new Letter();
+        }
+    }
+
+
+
+    public class ISchety: DocumentCreator{
+        public override Document CreateDocument(){
+            return new Invoice();
+        }
+    }
+
+    class Program
+    {
+        static void Main()
+        {
+            Console.WriteLine("Выберите тип документа:");
+            Console.WriteLine("1 Отчет");
+            Console.WriteLine("2 Резюме");
+            Console.WriteLine("3 Письмо");
+            Console.WriteLine("4 Счет-фактура");
+
+            int vybor = int.Parse(Console.ReadLine());
+            DocumentCreator creator = null;
+            switch (vybor)
+            {
+                case 1:
+                    creator = new ReportCreator();
+                    break;
+
+                case 2:
+                    creator = new ResumeCreator();
+                    break;
+
+                case 3:
+                    creator = new LetterCreator();
+                    break;
+
+                case 4:
+                    creator = new ISchety();
+                    break;
+
+                default:
+                    Console.WriteLine("Неверный выбор.");
+                    return;
+            }
+            Document document = creator.CreateDocument();
+            document.Open();
+        }
+    }
+}
